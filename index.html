@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北市大暑期地球科學課程計畫 - 地震學、地球物理與 AI／Agent 輔助教學實作</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Font Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e293b;
+            --accent: #0284c7;
+            --accent-light: #e0f2fe;
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header / Hero */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0369a1 100%);
+            color: white;
+            padding: 4.5rem 0 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #7dd3fc;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1.25;
+            letter-spacing: -0.025em;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #cbd5e1;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+
+        .hero-meta-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .hero-meta-card i {
+            font-size: 1.5rem;
+            color: #38bdf8;
+            margin-top: 0.2rem;
+        }
+
+        .hero-meta-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        .hero-meta-val {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #f8fafc;
+            margin-top: 0.1rem;
+        }
+
+        /* Navigation Sticky Bar */
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            overflow-x: auto;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.925rem;
+            white-space: nowrap;
+            transition: all 0.2s;
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-light);
+            background: #f1f5f9;
+        }
+
+        /* Main Section Stylings */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-tag {
+            color: var(--accent);
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.875rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        /* Target & Positioning Grid */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        /* Goals Grid */
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .goal-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .goal-num {
+            background: #f1f5f9;
+            color: var(--primary);
+            font-weight: 700;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.875rem;
+        }
+
+        /* Timeline / Weeks Section */
+        .week-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .week-header {
+            background: #f8fafc;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .week-title-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .week-badge {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            padding: 0.35rem 0.85rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .week-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .week-date {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .week-body {
+            padding: 2rem;
+        }
+
+        .week-section-subtitle {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .activity-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 0.6rem 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .activity-list li {
+            position: relative;
+            padding-left: 1.25rem;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .activity-list li::before {
+            content: "•";
+            color: var(--primary-light);
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        /* Assignment Box */
+        .assignment-box {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+        }
+
+        .assignment-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0369a1;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .assignment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .assignment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .assignment-subblock h5 {
+            font-size: 0.85rem;
+            color: #0369a1;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .assignment-subblock ul {
+            list-style-type: disc;
+            padding-left: 1.2rem;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+
+        .assignment-subblock ul li {
+            margin-bottom: 0.3rem;
+        }
+
+        /* Table Styling */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.925rem;
+        }
+
+        th {
+            background: #f8fafc;
+            padding: 1rem 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-muted);
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #fafafa;
+        }
+
+        /* Schedule Matrix */
+        .schedule-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .time-slot-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            border-top: 4px solid var(--primary-light);
+        }
+
+        .time-slot-card .time {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .time-slot-card .activity {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        /* Grading & Summary */
+        .grading-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grading-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .grading-percent {
+            font-size: 2.25rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .summary-banner {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 1px solid #bfdbfe;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .summary-banner p {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e40af;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: #94a3b8;
+            padding: 3rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid #334155;
+            margin-top: 4rem;
+        }
+
+        footer a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 1.85rem;
+            }
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            section {
+                padding: 2.5rem 0;
+            }
+            .week-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Header -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <i class="fa-solid => fa-graduation-cap"></i> 北市大暑期教師研習課程
+            </div>
+            <h1 class="hero-title">暑期地球科學課程計畫</h1>
+            <p class="hero-subtitle">地震学、地球物理與 AI／Agent 輔助教學實作</p>
+
+            <div class="hero-grid">
+                <div class="hero-meta-card">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <div>
+                        <div class="hero-meta-label">課程時間</div>
+                        <div class="hero-meta-val">2026/7/17 起 (每週五上午)</div>
+                    </div>
+                </div>
+                <div class="hero-meta-card">
+                    <i class="fa-regular fa-clock"></i>
+                    <div>
+                        <div class="hero-meta-label">時數總計</div>
+                        <div class="hero-meta-val">共 6 週，每次 4 小時 (合計 24hr)</div>
+                    </div>
+                </div>
+                <div class="hero-meta-card">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <div>
+                        <div class="hero-meta-label">招收對象</div>
+                        <div class="hero-meta-val">中小學現職教師</div>
+                    </div>
+                </div>
+                <div class="hero-meta-card">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <div>
+                        <div class="hero-meta-label">課程精神</div>
+                        <div class="hero-meta-val">教學相長・動手做・實用轉化</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <div class="container nav-container">
+            <ul class="nav-links">
+                <li><a href="#positioning"><i class="fa-solid fa-compass"></i> 課程定位</a></li>
+                <li><a href="#goals"><i class="fa-solid fa-bullseye"></i> 核心目標</a></li>
+                <li><a href="#overview"><i class="fa-solid fa-table-list"></i> 6週總表</a></li>
+                <li><a href="#schedule"><i class="fa-solid fa-clock"></i> 每日流程</a></li>
+                <li><a href="#weeks"><i class="fa-solid fa-book-open"></i> 週次詳情</a></li>
+                <li><a href="#university"><i class="fa-solid fa-link"></i> 學期銜接</a></li>
+                <li><a href="#grading"><i class="fa-solid fa-chart-pie"></i> 評量方式</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- Section: 課程定位與特色 -->
+        <section id="positioning">
+            <div class="section-header">
+                <span class="section-tag">Overview</span>
+                <h2 class="section-title">一、課程定位</h2>
+            </div>
+            <div class="overview-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-earth-asia"></i></div>
+                    <h3 class="card-title">專業與實務結合</h3>
+                    <p>本課程以<b>地震學與地球物理學</b>為主軸，同時導入 AI / Agent 工具與雲端平台，讓教師將地震專業知識轉化為可直接帶回學校應用的教材、互動網頁與數據分析活動。</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <h3 class="card-title">學期課程前導與素材庫</h3>
+                    <p>本課程亦作為開學後「地球物理學」課程的前導基石。暑期著重於教師研習與教學轉化，開學後可在相同素材基礎上加深理論、數學、數據分析與研究應用。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: 核心目標 -->
+        <section id="goals">
+            <div class="section-header">
+                <span class="section-tag">Objectives</span>
+                <h2 class="section-title">二、課程核心目標</h2>
+            </div>
+            <div class="goals-grid">
+                <div class="goal-item">
+                    <div class="goal-num">1</div>
+                    <div>建立中小學教師對地震學與地球物理學的基本理解。</div>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-num">2</div>
+                    <div>學會使用真實地震資料進行簡單分析與教學設計。</div>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-num">3</div>
+                    <div>練習將地震學概念轉化成中小學可理解的活動。</div>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-num">4</div>
+                    <div>熟悉 opencode, Antigravity CLI, Hermes agent, GitHub, Hugging Face, Vercel, GAS, GWS 等工具。</div>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-num">5</div>
+                    <div>透過 Google GWS 與 GAS 建立教學自動化、資料收集與成果展示流程。</div>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-num">6</div>
+                    <div>每週完成一個可檢核的實作作業。</div>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-num">7</div>
+                    <div>安排一次野外實驗或簡易地震儀觀測活動。</div>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-num">8</div>
+                    <div>最後產出一份可帶回學校使用的地震教學專題作品。</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: 6週課程總表 -->
+        <section id="overview">
+            <div class="section-header">
+                <span class="section-tag">Syllabus</span>
+                <h2 class="section-title">三、6 週課程總表與可檢核作業</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>週次</th>
+                            <th>日期</th>
+                            <th>主題</th>
+                            <th>工具／案例</th>
+                            <th>可檢核作業</th>
+                            <th>檢核標準</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Week 1</b></td>
+                            <td>7/17</td>
+                            <td>課程介紹、帳號申請、軟體安裝、工作流程建立</td>
+                            <td>Google GWS, GitHub, Hugging Face, Vercel, GAS, opencode, Antigravity CLI, Hermes agent</td>
+                            <td><b>作業 1：完成個人數位學習工作區</b></td>
+                            <td>繳交帳號清單、GitHub repo 連結、Google Drive 資料夾截圖、GAS 測試表單連結</td>
+                        </tr>
+                        <tr>
+                            <td><b>Week 2</b></td>
+                            <td>7/24</td>
+                            <td>地震儀、加速度、地震動與震度</td>
+                            <td>手機感測器, Google Sheets, GAS, IRIS ground-shaking activity</td>
+                            <td><b>作業 2：完成簡易震動觀測活動</b></td>
+                            <td>繳交一筆震動資料、一張圖表、一份學生學習單、一段 200 字教學說明</td>
+                        </tr>
+                        <tr>
+                            <td><b>Week 3</b></td>
+                            <td>7/31</td>
+                            <td>P-S 到時差、旅行時間曲線與震央定位</td>
+                            <td>IRIS 震央定位活動, Python, opencode, GitHub</td>
+                            <td><b>作業 3：完成震央定位教學範例</b></td>
+                            <td>繳交 P/S 到時表、三測站定位圖、GitHub 程式或試算表連結、學生提問設計</td>
+                        </tr>
+                        <tr>
+                            <td><b>Week 4</b></td>
+                            <td>8/7</td>
+                            <td>課本第 4 章精讀與真實地震波形資料</td>
+                            <td>Introduction to Earthquake Seismology 第 4 章, jAmaSeis, Hugging Face Dataset</td>
+                            <td><b>作業 4：完成第 4 章導讀與波形分析小報告</b></td>
+                            <td>繳交一頁中文導讀、一張波形圖、三個教學重點、一段反思</td>
+                        </tr>
+                        <tr>
+                            <td><b>Week 5</b></td>
+                            <td>8/14</td>
+                            <td>規模、震度、場址效應與建物反應</td>
+                            <td>IRIS Magnitude/Intensity, Buildings in Earthquakes, Vercel, GAS</td>
+                            <td><b>作業 5：完成地震防災互動網頁初版</b></td>
+                            <td>繳交網頁連結、規模 vs 震度說明、場址效應示意、學生互動題</td>
+                        </tr>
+                        <tr>
+                            <td><b>Week 6</b></td>
+                            <td>8/21</td>
+                            <td>野外實驗、成果整合與教案發表</td>
+                            <td>地震儀或手機感測器, Teachable Moments, Hermes agent, GitHub Pages</td>
+                            <td><b>作業 6：完成期末教學作品與 5–7 分鐘發表</b></td>
+                            <td>繳交作品連結、教案、學習單、資料或展示圖、成果簡報</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section: 固定流程 -->
+        <section id="schedule">
+            <div class="section-header">
+                <span class="section-tag">Routine</span>
+                <h2 class="section-title">四、每週 4 小時固定流程</h2>
+            </div>
+            <div class="schedule-matrix">
+                <div class="time-slot-card">
+                    <div class="time">0:00–0:20</div>
+                    <div class="activity">本週導入：台灣地震案例、新聞、課程目標</div>
+                </div>
+                <div class="time-slot-card">
+                    <div class="time">0:20–1:10</div>
+                    <div class="activity">地震學／地球物理核心概念</div>
+                </div>
+                <div class="time-slot-card">
+                    <div class="time">1:10–2:00</div>
+                    <div class="activity">IRIS 案例、真實資料或教學活動操作</div>
+                </div>
+                <div class="time-slot-card">
+                    <div class="time">2:00–3:20</div>
+                    <div class="activity">數位工具實作與教材製作</div>
+                </div>
+                <div class="time-slot-card">
+                    <div class="time">3:20–4:00</div>
+                    <div class="activity">作業說明、小組分享、作品整理、下週任務</div>
+                </div>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted);">* 第一週因為要建立環境，調整為「介紹與安裝工作坊」，不進行正式 IRIS 活動實作。</p>
+        </section>
+
+        <!-- Section: 週次詳細內容 -->
+        <section id="weeks">
+            <div class="section-header">
+                <span class="section-tag">Details</span>
+                <h2 class="section-title">五、每週詳細課程說明</h2>
+            </div>
+
+            <!-- Week 1 -->
+            <div class="week-card">
+                <div class="week-header">
+                    <div class="week-title-area">
+                        <span class="week-badge">WEEK 1</span>
+                        <h3 class="week-title">課程介紹、帳號申請、軟體安裝與工作流程建立</h3>
+                    </div>
+                    <div class="week-date"><i class="fa-regular fa-calendar"></i> 2026/7/17</div>
+                </div>
+                <div class="week-body">
+                    <div style="margin-bottom: 1.5rem;">
+                        <p><b>【本週定位】</b> 本週重點是讓所有教師建立後續 5 週使用的基本環境，包含帳號、軟體、雲端資料夾、GitHub repo、AI／Agent 工具與 Google GAS 測試。</p>
+                    </div>
+                    
+                    <div class="week-section-subtitle"><i class="fa-solid fa-list-check"></i> 本週內容項目</div>
+                    <ul class="activity-list">
+                        <li>課程總覽與學習目標說明</li>
+                        <li>建立 Google Drive 課程資料夾</li>
+                        <li>建立 GitHub 帳號與個人 repo</li>
+                        <li>建立 Hugging Face 帳號</li>
+                        <li>建立 Vercel 帳號</li>
+                        <li>測試 Google Forms, Sheets, Apps Script</li>
+                        <li>安裝或確認 Git, VS Code, Python, Node.js, Java</li>
+                        <li>安裝或導覽 opencode, Antigravity CLI, Hermes agent</li>
+                        <li>瀏覽 IRIS InClass 地震學教學資源</li>
+                        <li>撰寫個人學習目標</li>
+                    </ul>
+
+                    <div class="assignment-box">
+                        <div class="assignment-title"><i class="fa-solid fa-file-signature"></i> 作業 1：完成個人數位學習工作區</div>
+                        <div class="assignment-grid">
+                            <div class="assignment-subblock">
+                                <h5>繳交內容</h5>
+                                <ul>
+                                    <li>Google Drive 個人課程資料夾截圖</li>
+                                    <li>GitHub 個人課程 repo 連結</li>
+                                    <li>Hugging Face 個人帳號頁面截圖或連結</li>
+                                    <li>Vercel 帳號建立完成截圖</li>
+                                    <li>Google Form 測試表單連結 / Sheets 回應表截圖 / GAS 測試成功截圖</li>
+                                    <li>軟體安裝檢查表 & 100–200 字個人學習目標</li>
+                                </ul>
+                            </div>
+                            <div class="assignment-subblock">
+                                <h5>檢核標準 (通過標準)</h5>
+                                <ul>
+                                    <li><b>帳號：</b> Google、GitHub、Hugging Face、Vercel 至少完成 3 項</li>
+                                    <li><b>GitHub：</b> 有建立 repo，且包含 README.md</li>
+                                    <li><b>Google GAS：</b> 能成功執行一段測試程式</li>
+                                    <li><b>安裝：</b> Git、VS Code、Python 至少完成 2 項</li>
+                                    <li><b>學習目標：</b> 能說明自己想把哪個地震學概念轉成教學活動</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 2 -->
+            <div class="week-card">
+                <div class="week-header">
+                    <div class="week-title-area">
+                        <span class="week-badge">WEEK 2</span>
+                        <h3 class="week-title">地震儀、加速度、地震動與震度</h3>
+                    </div>
+                    <div class="week-date"><i class="fa-regular fa-calendar"></i> 2026/7/24</div>
+                </div>
+                <div class="week-body">
+                    <div style="margin-bottom: 1.5rem;">
+                        <p><b>【本週主題】</b> 進入地震觀測的核心問題：地震儀到底記錄了什麼？地面搖晃如何被量化？震度和加速度有什麼關係？</p>
+                        <p><b>【教學活動】</b> 使用 IRIS 的 ground-shaking 類活動，讓學生透過三分量加速度計、手機、筆電或 USB 感測器理解地面搖晃與加速度測量。</p>
+                    </div>
+
+                    <div class="assignment-box">
+                        <div class="assignment-title"><i class="fa-solid fa-file-signature"></i> 作業 2：完成簡易震動觀測活動</div>
+                        <div class="assignment-grid">
+                            <div class="assignment-subblock">
+                                <h5>繳交內容</h5>
+                                <ul>
+                                    <li>一筆手機或感測器震動紀錄</li>
+                                    <li>一張 Google Sheets 圖表</li>
+                                    <li>一份學生版學習單 & 一份教師版教學說明</li>
+                                    <li>200 字說明：這個活動如何幫助學生理解震度？</li>
+                                </ul>
+                            </div>
+                            <div class="assignment-subblock">
+                                <h5>檢核標準</h5>
+                                <ul>
+                                    <li><b>資料：</b> 至少有一筆實測或模擬震動資料</li>
+                                    <li><b>圖表：</b> 能呈現震動強弱變化</li>
+                                    <li><b>學習單：</b> 至少有 3 題學生問題</li>
+                                    <li><b>教學說明：</b> 能清楚區分「感覺到的搖晃」與「儀器量測」</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 3 -->
+            <div class="week-card">
+                <div class="week-header">
+                    <div class="week-title-area">
+                        <span class="week-badge">WEEK 3</span>
+                        <h3 class="week-title">P-S 到時差、旅行時間曲線與震央定位</h3>
+                    </div>
+                    <div class="week-date"><i class="fa-regular fa-calendar"></i> 2026/7/31</div>
+                </div>
+                <div class="week-body">
+                    <div style="margin-bottom: 1.5rem;">
+                        <p><b>【本週主題】</b> 回答地震學基本問題：只靠幾個測站的地震波紀錄，如何知道地震發生在哪裡？</p>
+                        <p><b>【教學活動】</b> 使用 IRIS 震央定位活動。從三分量地震紀錄中辨識 P 波與 S 波，量測 P-S 到時差，用旅行時間曲線估算震央距並進行定位。</p>
+                    </div>
+
+                    <div class="assignment-box">
+                        <div class="assignment-title"><i class="fa-solid fa-file-signature"></i> 作業 3：完成震央定位教學範例</div>
+                        <div class="assignment-grid">
+                            <div class="assignment-subblock">
+                                <h5>繳交內容</h5>
+                                <ul>
+                                    <li>三個測站的 P 波與 S 波到時表及 P-S 到時差計算表</li>
+                                    <li>震央距估算結果與三測站定位圖</li>
+                                    <li>GitHub 程式或 Google Sheets 連結</li>
+                                    <li>一份學生提問設計</li>
+                                </ul>
+                            </div>
+                            <div class="assignment-subblock">
+                                <h5>檢核標準</h5>
+                                <ul>
+                                    <li><b>P/S 到時：</b> 能正確標示至少三個測站資料</li>
+                                    <li><b>震央距：</b> 能由 P-S 到時差推估距離</li>
+                                    <li><b>定位圖：</b> 能畫出三個距離圓或等效定位圖</li>
+                                    <li><b>教學設計：</b> 能解釋為什麼至少需要三個測站</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 4 -->
+            <div class="week-card">
+                <div class="week-header">
+                    <div class="week-title-area">
+                        <span class="week-badge">WEEK 4</span>
+                        <h3 class="week-title">課本第 4 章精讀與真實地震波形資料</h3>
+                    </div>
+                    <div class="week-date"><i class="fa-regular fa-calendar"></i> 2026/8/7</div>
+                </div>
+                <div class="week-body">
+                    <div style="margin-bottom: 1.5rem;">
+                        <p><b>【本週主題】</b> 精讀地震學課本 <i>Introduction to Earthquake Seismology</i> 第 4 章做為理論深化週，連結觀測、地震波與定位概念。</p>
+                        <p><b>【教學活動】</b> 使用 jAmaSeis 或即時地震波形工具，搭配真實地震事件資料，進行波形觀察、P/S 波辨識與教學轉化。</p>
+                    </div>
+
+                    <div class="assignment-box">
+                        <div class="assignment-title"><i class="fa-solid fa-file-signature"></i> 作業 4：完成第 4 章導讀與波形分析小報告</div>
+                        <div class="assignment-grid">
+                            <div class="assignment-subblock">
+                                <h5>繳交內容</h5>
+                                <ul>
+                                    <li>一頁第 4 章中文導讀</li>
+                                    <li>一張真實地震波形圖（標示 P 波、S 波或其他重要波相）</li>
+                                    <li>三個可教給中小學生的概念</li>
+                                    <li>200 字反思：哪些適合中小學？哪些適合開學後地球物理學？</li>
+                                </ul>
+                            </div>
+                            <div class="assignment-subblock">
+                                <h5>檢核標準</h5>
+                                <ul>
+                                    <li><b>導讀：</b> 能用教師可理解語言整理第 4 章重點</li>
+                                    <li><b>波形與標示：</b> 至少有一張真實/教學波形圖，並標出討論特徵</li>
+                                    <li><b>教學轉化：</b> 能區分「中小學版本」與「大學地球物理版本」</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 5 -->
+            <div class="week-card">
+                <div class="week-header">
+                    <div class="week-title-area">
+                        <span class="week-badge">WEEK 5</span>
+                        <h3 class="week-title">規模、震度、場址效應與建物反應</h3>
+                    </div>
+                    <div class="week-date"><i class="fa-regular fa-calendar"></i> 2026/8/14</div>
+                </div>
+                <div class="week-body">
+                    <div style="margin-bottom: 1.5rem;">
+                        <p><b>【本週主題】</b> 處理地震教學最易混淆且貼近防災教育的問題：規模與震度差異？場址與建物放大效應？</p>
+                        <p><b>【教學活動】</b> 使用 IRIS Magnitude and Intensity 類資源，搭配建物反應與場址效應案例。</p>
+                    </div>
+
+                    <div class="assignment-box">
+                        <div class="assignment-title"><i class="fa-solid fa-file-signature"></i> 作業 5：完成地震防災互動網頁初版</div>
+                        <div class="assignment-grid">
+                            <div class="assignment-subblock">
+                                <h5>繳交內容</h5>
+                                <ul>
+                                    <li>GitHub Pages 或 Vercel 網頁連結</li>
+                                    <li>「規模 vs 震度」比較圖與場址效應說明</li>
+                                    <li>學生互動問題 & 教師教學提醒</li>
+                                    <li>200 字防災教育應用說明</li>
+                                </ul>
+                            </div>
+                            <div class="assignment-subblock">
+                                <h5>檢核標準</h5>
+                                <ul>
+                                    <li><b>網頁：</b> 可公開開啟或可由課程內部開啟</li>
+                                    <li><b>概念：</b> 能清楚區分規模與震度、說明不同地點搖晃差異</li>
+                                    <li><b>教學互動：</b> 至少有一題學生可回答的互動問題</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 6 -->
+            <div class="week-card">
+                <div class="week-header">
+                    <div class="week-title-area">
+                        <span class="week-badge">WEEK 6</span>
+                        <h3 class="week-title">野外實驗、成果整合與教案發表</h3>
+                    </div>
+                    <div class="week-date"><i class="fa-regular fa-calendar"></i> 2026/8/21</div>
+                </div>
+                <div class="week-body">
+                    <div style="margin-bottom: 1.5rem;">
+                        <p><b>【本週主題】</b> 將前 5 週內容整合為教師可帶回學校使用的作品。若借用順利則安排野外/校園微動觀測，否則改用手機感測器或 IRIS 即時資料替代。</p>
+                        <p><b>【教學活動】</b> 搭配 IRIS Teachable Moments 或近期地震案例，進行成果發表或教案改寫。</p>
+                    </div>
+
+                    <div class="assignment-box">
+                        <div class="assignment-title"><i class="fa-solid fa-file-signature"></i> 作業 6：完成期末教學作品與 5–7 分鐘發表</div>
+                        <div class="assignment-grid">
+                            <div class="assignment-subblock">
+                                <h5>繳交內容</h5>
+                                <ul>
+                                    <li>完整教案、學生學習單、教師說明</li>
+                                    <li>數位作品連結與成果簡報</li>
+                                    <li>300 字課程反思 & 5–7 分鐘口頭發表</li>
+                                </ul>
+                            </div>
+                            <div class="assignment-subblock">
+                                <h5>檢核標準</h5>
+                                <ul>
+                                    <li><b>科學與教學：</b> 包含明確地震學概念，且中小學生可操作/討論</li>
+                                    <li><b>數位作品：</b> 有可開啟連結或展示檔案</li>
+                                    <li><b>發表與反思：</b> 能說明理念與流程，並闡述如何啟發學生興趣與創造力</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Section: 開學後課程銜接 -->
+        <section id="university">
+            <div class="section-header">
+                <span class="section-tag">Integration</span>
+                <h2 class="section-title">六、開學後「地球物理學」課程共用方式</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40%;">暑期課程內容</th>
+                            <th style="width: 60%;">開學後地球物理學可延伸方向</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Week 1 工具環境</b></td>
+                            <td>大學課程的 GitHub／資料分析工作流</td>
+                        </tr>
+                        <tr>
+                            <td><b>Week 2 地震動與震度</b></td>
+                            <td>地震動參數、PGA、PGV、震度換算</td>
+                        </tr>
+                        <tr>
+                            <td><b>Week 3 震央定位</b></td>
+                            <td>旅行時間、定位反演、不確定性分析</td>
+                        </tr>
+                        <tr>
+                            <td><b>Week 4 第 4 章精讀</b></td>
+                            <td>理論主軸、指定閱讀、波形分析</td>
+                        </tr>
+                        <tr>
+                            <td><b>Week 5 場址效應</b></td>
+                            <td>淺層地球物理、地盤放大、地震工程</td>
+                        </tr>
+                        <tr>
+                            <td><b>Week 6 野外實驗</b></td>
+                            <td>儀器觀測、資料處理、專題報告</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section: 評量方式 -->
+        <section id="grading">
+            <div class="section-header">
+                <span class="section-tag">Evaluation</span>
+                <h2 class="section-title">七、評量方式</h2>
+            </div>
+            <div class="grading-grid">
+                <div class="grading-card">
+                    <div class="grading-percent">60%</div>
+                    <div>
+                        <h4 style="font-size: 1.1rem; font-weight: 700;">每週可檢核作業</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">每週 10%，共 6 週</p>
+                    </div>
+                </div>
+                <div class="grading-card">
+                    <div class="grading-percent">20%</div>
+                    <div>
+                        <h4 style="font-size: 1.1rem; font-weight: 700;">課堂參與與討論</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">小組討論、工具實作、教學轉化</p>
+                    </div>
+                </div>
+                <div class="grading-card">
+                    <div class="grading-percent">20%</div>
+                    <div>
+                        <h4 style="font-size: 1.1rem; font-weight: 700;">期末成果發表</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">第 6 週作品與口頭發表</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-banner">
+                <p>「這門課的目標不是只教地震學，而是讓中小學教師親手把地震學、地球物理、真實資料、AI agent、雲端平台與互動教材整合起來，做出能帶回學校、啟發學生興趣與創造力的地球科學教學作品。」</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>台北市立大學 暑期地球科學課程計畫 &copy; 2026</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem; color: #64748b;">Designed for GitHub Pages deployment.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
